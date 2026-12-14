@@ -261,6 +261,13 @@
     const device = { iphone: "iPhone", ipad: "iPad", duo: "iPhone Duo" }[family];
     element.alt = device + " · " + dictionary["devices." + mode];
   });
+  if (language !== "en") {
+    document.querySelectorAll("[data-localized-preview]").forEach((preview) => {
+      const asset = `assets/devices/v1.4.0/${language}/${preview.dataset.localizedPreview}`;
+      preview.querySelector("img").src = asset + ".jpg";
+      preview.querySelector("video").dataset.src = asset + ".mp4";
+    });
+  }
   const description = document.querySelector('meta[name="description"]');
   if (description) description.setAttribute("content", dictionary.meta);
   const policyLink = document.querySelector("[data-policy-link]");

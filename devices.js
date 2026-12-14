@@ -2,7 +2,7 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const gallery = document.querySelector("[data-device-gallery]");
   const heroButton = document.querySelector("[data-hero-motion]");
-  const hero = heroButton.closest(".video-shell");
+  const hero = document.querySelector(".hero .video-shell");
   const heroVideo = hero.querySelector("video");
   const slides = [...gallery.querySelectorAll(".device-slide")];
   const families = [...gallery.querySelectorAll("[data-family]")];
@@ -12,7 +12,7 @@
   const note = gallery.querySelector("[data-device-note]");
   const status = gallery.querySelector("[data-device-status]");
   const strings = window.deviceStrings || {};
-  let index = 0;
+  let index = slides.findIndex((slide) => !slide.hidden);
   let rotation = !motion.matches;
   let heroMotion = !motion.matches;
   let clipMotion = !motion.matches;
@@ -76,7 +76,9 @@
   }
 
   families.forEach((button) => button.addEventListener("click", () => {
-    select(slides.findIndex((slide) => slide.dataset.device === button.dataset.family), true);
+    const deviceSlides = slides.filter((slide) => slide.dataset.device === button.dataset.family);
+    const preferred = deviceSlides.find((slide) => slide.querySelector("[data-localized-preview]"));
+    select(slides.indexOf(preferred || deviceSlides[0]), true);
   }));
   modes.forEach((button) => button.addEventListener("click", () => {
     select(Number(button.dataset.modeIndex), true);
@@ -119,5 +121,5 @@
   observer.observe(stage);
   gallery.querySelectorAll("[data-device-controls]").forEach((controls) => { controls.hidden = false; });
   heroButton.hidden = false;
-  select(0);
+  select(index);
 })();
